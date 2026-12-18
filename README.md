@@ -9,11 +9,11 @@
   <img src="assets/deobf-bird.jpg" alt="Deobf?" width="23%">
 </p>
 
-# Raven b4 — static reconstruction (Forge 1.8.9)
+# Open-BFour — static reconstruction (Forge 1.8.9)
 
-Multi-module Gradle project containing a static Java reconstruction of the Raven b4 loader and
-client for Minecraft 1.8.9 (Forge). This repository is not the official project and is not
-affiliated with the original authors; see [NOTICE.md](NOTICE.md).
+Open-BFour is a multi-module Gradle project containing a static Java reconstruction of the
+Raven b4 loader and client for Minecraft 1.8.9 (Forge). This repository is not the official
+project and is not affiliated with the original authors; see [NOTICE.md](NOTICE.md).
 
 ## Credits
 

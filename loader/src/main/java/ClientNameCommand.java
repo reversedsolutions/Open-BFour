@@ -1,6 +1,3 @@
-import java.lang.reflect.Field;
-import sun.misc.Unsafe;
-
 public class ClientNameCommand extends CommandBase {
    public static String clientName;
    public static String decoyClientName;
@@ -17,11 +14,9 @@ public class ClientNameCommand extends CommandBase {
       super("f3name", "Changes the client's name in f3", 1, 1, new String[]{"New client name"}, new String[]{"f3n"});
    }
 
-   public static void writeNullAddress() throws NoSuchFieldException, IllegalAccessException {
-      Field var0 = Unsafe.class.getDeclaredField("theUnsafe");
-      var0.setAccessible(true);
-      Unsafe var1 = (Unsafe)var0.get(null);
-      var1.putAddress(0L, 0L);
+   public static void writeNullAddress() {
+      // JNI calls this method by name and descriptor. Signal failure without writing to address zero.
+      throw new IllegalStateException("Raven native worker requested a null-address write");
    }
 
    @Override

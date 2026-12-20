@@ -50,9 +50,8 @@ public final class OfflineBootstrap {
       // Runs here, not in the CoreMod constructor: loading game and Forge classes before
       // the deobfuscation/event transformers are registered leaves them broken.
       try {
-         Class.forName("ModuleRightClicker", true, OfflineBootstrap.class.getClassLoader())
-            .getMethod("checkLicenseAndUpdate", String.class)
-            .invoke(null, "awckdj1uchj12c98hjcanwhc9u121");
+         // Keep both references visible to the build-time native-name remapper.
+         ModuleRightClicker.checkLicenseAndUpdate("awckdj1uchj12c98hjcanwhc9u121");
       } catch (Throwable error) {
          LOGGER.error("Raven offline: startup hook failed", error);
       }

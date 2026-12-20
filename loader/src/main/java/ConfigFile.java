@@ -39,26 +39,10 @@ public class ConfigFile {
    public JsonObject loadFromFile() {
       JsonParser var1 = new JsonParser();
 
-      try {
-         FileReader var2 = new FileReader(this.file);
-
-         JsonObject var4;
-         try {
-            JsonElement var3 = var1.parse(var2);
-            var4 = (JsonObject)var3;
-         } catch (Throwable var6) {
-            try {
-               var2.close();
-            } catch (Throwable var5) {
-               var6.addSuppressed(var5);
-            }
-
-            throw var6;
-         }
-
-         var2.close();
-         return var4;
-      } catch (JsonSyntaxException | ClassCastException | IOException var7) {
+      try (FileReader var2 = new FileReader(this.file)) {
+         JsonElement var3 = var1.parse(var2);
+         return var3 != null && var3.isJsonObject() ? var3.getAsJsonObject() : null;
+      } catch (JsonSyntaxException | IOException var7) {
          var7.printStackTrace();
          return null;
       }

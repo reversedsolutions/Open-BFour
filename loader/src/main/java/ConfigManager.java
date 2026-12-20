@@ -25,16 +25,10 @@ public class ConfigManager {
    public static boolean isInvalidConfigFile(File var0) {
       JsonParser var1 = new JsonParser();
 
-      try {
-         boolean var5;
-         try (FileReader var2 = new FileReader(var0)) {
-            JsonElement var3 = var1.parse(var2);
-            JsonObject var4 = (JsonObject)var3;
-            var5 = false;
-         }
-
-         return var5;
-      } catch (JsonSyntaxException | ClassCastException | IOException var8) {
+      try (FileReader var2 = new FileReader(var0)) {
+         JsonElement var3 = var1.parse(var2);
+         return var3 == null || !var3.isJsonObject();
+      } catch (JsonSyntaxException | IOException var8) {
          var8.printStackTrace();
          return true;
       }
@@ -142,8 +136,10 @@ public class ConfigManager {
 
       reloadConfigList();
       File var1 = new File(configDir, "default.bplus");
+      // ConfigFile creates a missing file, so capture this state first.
+      boolean initializeDefaults = !var1.exists() || var1.length() == 0L;
       currentConfig = new ConfigFile(var1);
-      if (!var1.exists()) {
+      if (initializeDefaults) {
          writeDefaultConfig();
       }
    }
